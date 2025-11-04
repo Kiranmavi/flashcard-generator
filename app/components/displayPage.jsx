@@ -38,10 +38,10 @@ export default function FlashcardApp() {
 
   const validateCSVHeaders = (headers) => {
     // Normalize headers for case and trimming
-    const normalizedHeaders = headers.map(h => h.toLowerCase().trim());
-    return normalizedHeaders.length >= 2 &&
-           normalizedHeaders[0] === 'question' &&
-           normalizedHeaders[1] === 'answer';
+    console.log(headers)
+    return headers.length >= 2 &&
+           headers[0]=== 'question' || 'Question' &&
+           headers[1]=== 'answer' || 'Answer';
   };
 
   const handleFileChange = (e) => {
@@ -189,15 +189,15 @@ export default function FlashcardApp() {
         <button
           onClick={prevCard}
           disabled={currentIndex === 0}
-          className={`border-2 p-2 rounded-md ${currentIndex === 0 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
+          className={`border-2 p-2 select-none rounded-md ${currentIndex === 0 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
         >
           Previous
         </button>
         <label className="text-center flex items-center font-bold w-10">{currentIndex + 1}</label>
         <button
           onClick={nextCard}
-          disabled={currentIndex === flashcards.length - 1}
-          className={`border-2 p-2 rounded-md ${currentIndex === flashcards.length - 1 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
+          disabled={currentIndex === flashcards.length - 2}
+          className={`border-2 p-2 select-none rounded-md ${currentIndex === flashcards.length - 2 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
         >
           Next
         </button>
